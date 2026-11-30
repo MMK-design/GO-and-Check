@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Check your belongings before leaving home with Go & Check.">
+  <title>Go & Check</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <script type="module" src="firebase_auth.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-logo">🎒</div>
+      <h1>Go &amp; Check</h1>
+      <p id="loginTagline">外出前に忘れ物をチェックしよう</p>
+
+      <!-- Login / Sign Up / Forgot Password Form -->
+      <form id="authForm" class="auth-form">
+        <input
+          type="email"
+          id="authEmail"
+          placeholder="メールアドレス (Email)"
+          autocomplete="email"
+          required>
+
+        <input
+          type="password"
+          id="authPassword"
+          placeholder="パスワード (Password)"
+          autocomplete="current-password"
+          required>
+
+        <button type="submit" id="authSubmitBtn">ログイン (Login)</button>
+
+        <div class="auth-actions">
+          <button type="button" id="toggleAuthModeBtn" class="link-btn">
+            新規登録はこちら (Sign Up)
+          </button>
+          <button type="button" id="forgotPasswordBtn" class="link-btn">
+            パスワードを忘れた場合 (Forgot Password)
+          </button>
+        </div>
+      </form>
+
+      <p id="loginMessage" role="status"></p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="language-area">
+      <label for="langSelect">🌐</label>
+      <select id="langSelect" class="lang-dropdown" aria-label="Language">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="my">မြန်မာ</option>
+      </select>
+      <button type="button" id="headerLogoutBtn" class="header-logout" style="display:none;">
+        ログアウト
+      </button>
+    </div>
+    <h1>Go &amp; Check</h1>
+    <p id="headerSubtitle">外出前の忘れ物・安全チェック</p>
+    <button type="button" id="installBtn" class="install-btn">インストール</button>
+  </header>
+
+  <!-- HOME -->
+  <div id="home-page" class="view-section">
+
+    <section class="weather-section" aria-live="polite">
+      <div id="weatherIcon" class="weather-icon">🌤️</div>
+      <h2 id="weatherTitle">おはようございます！</h2>
+      <p id="weatherMessage">今日の天気を確認しています...</p>
+    </section>
+
+    <section class="insight-card">
+      <div class="insight-header">
+        <span aria-hidden="true">🧠</span>
+        <h3 id="txtInsightTitle">忘れ物傾向の分析 &amp; 履歴</h3>
+      </div>
+      <p id="txtInsightDesc"></p>
+    </section>
+
+    <section class="safety-card">
+      <h2 id="txtSafetyTitle">🔒 外出前の安全確認</h2>
+      <div class="safety-checklist">
+        <label class="check-item danger">
+          <input type="checkbox" id="check-key">
+          <span id="txtKeyCheck">🔑 家の鍵を閉めましたか？</span>
+        </label>
+        <label class="check-item danger">
+          <input type="checkbox" id="check-plug">
+          <span id="txtPlugCheck">🔌 コンセント・火の元は大丈夫ですか？</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="daily-section">
+      <h3 id="streakTitle">🔥 連続チェック記録</h3>
+      <p id="streakText">0日連続達成中！</p>
+    </section>
+
+    <main id="main-menu">
+      <h2 id="menuTitle">今日はどこへ行きますか？</h2>
+
+      <!-- CHECK MODE SELECTION -->
+      <div id="check-mode-menu" class="check-mode-menu">
+        <!-- Option 1 -->
+        <button type="button" class="check-mode-card check-mode-card-1" onclick="openChecklistMode()">
+
+          <span class="check-mode-icon check-mode-bulb-tips" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- အလင်းတန်းလေးများ -->
+              <line x1="16" y1="2.5" x2="16" y2="5" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="6.5" y1="6.5" x2="8.3" y2="8.3" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="25.5" y1="6.5" x2="23.7" y2="8.3" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="3.5" y1="15.5" x2="6" y2="15.5" stroke="#ffe57f" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="28.5" y1="15.5" x2="26" y2="15.5" stroke="#ffe57f" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- မီးသီးကိုယ်ထည် -->
+              <path
+                d="M16 7.5a7.2 7.2 0 0 0-4.6 12.7c1 .85 1.65 1.95 1.9 3.1h5.4c.25-1.15.9-2.25 1.9-3.1A7.2 7.2 0 0 0 16 7.5z"
+                fill="#ffd54f" stroke="#fff8dc" stroke-width="1.6" stroke-linejoin="round" />
+
+              <!-- အလယ်က အလင်းစက် -->
+              <circle cx="13.8" cy="13.2" r="1.5" fill="#fffde7" opacity="0.9" />
+
+              <!-- မီးသီးအောက်ခြေ -->
+              <line x1="13.3" y1="26" x2="18.7" y2="26" stroke="#fff8dc" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="14.2" y1="28.8" x2="17.8" y2="28.8" stroke="#fff8dc" stroke-width="2.2"
+                stroke-linecap="round" />
+            </svg>
+          </span>
+
+          <span class="check-mode-content">
+            <strong>Option 1: Check</strong>
+            <small>持ち物を一つずつチェック</small>
+          </span>
+
+          <span class="check-mode-arrow">›</span>
+        </button>
+
+        <!-- Option 2 -->
+        <button type="button" class="check-mode-card check-mode-card-2" onclick="openQuickCheck()">
+
+          <span class="check-mode-icon">⚡</span>
+
+          <span class="check-mode-content">
+            <strong>Option 2: Quick Check</strong>
+            <small>持ち物をまとめて確認</small>
+          </span>
+
+          <span class="check-mode-arrow">›</span>
+        </button>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- CHECKLIST (Option 1) -->
+  <section id="checklist-screen" style="display:none;" class="view-section">
+
+    <!-- Destination Selection -->
+    <div id="checklist-destination-selection">
+
+      <h2 id="checklistDestinationTitle">今日はどこへ行きますか？</h2>
+
+      <div id="destination-list" class="destination-list"></div>
+
+      <button type="button" id="addDestinationBtn" class="add-destination-btn" onclick="showAddDestination()">
+        ＋ 予定を追加
+      </button>
+
+      <div id="add-destination-form" class="add-destination-form" style="display:none;">
+
+        <h3 id="addDestinationTitle">新しい予定を追加</h3>
+
+        <input type="text" id="destinationName" maxlength="50" autocomplete="off">
+
+        <button type="button" id="addDestinationSubmit" onclick="addDestination()">
+          ＋ 追加
+        </button>
+
+        <button type="button" id="cancelDestinationBtn" onclick="hideAddDestination()">
+          キャンセル
+        </button>
+
+      </div>
+
+      <button type="button" onclick="showMainMenu()" class="back-btn" id="destinationBackBtn">
+        ← 戻る
+      </button>
+
+    </div>
+
+    <!-- Actual Checklist -->
+    <div id="actual-checklist-screen" style="display:none;">
+
+      <h2 id="checklistTitle"></h2>
+
+      <div class="progress-block">
+        <div class="progress-background">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <p id="progressText"></p>
+      </div>
+
+      <div class="add-item-area">
+        <input type="text" id="new-item" maxlength="100" autocomplete="off">
+
+        <button type="button" id="addItemBtn" onclick="addItem()">
+          ＋ 追加
+        </button>
+      </div>
+
+      <div id="custom-items" class="checklist"></div>
+
+      <button type="button" onclick="checkDone()" class="btn-done" id="checkCompleteBtn">
+        チェック完了
+      </button>
+
+      <button type="button" onclick="openChecklistDestinationSelection()" class="back-btn" id="checklistBackBtn">
+        ← 戻る
+      </button>
+
+      <button type="button" class="link-btn danger-link" id="deleteDestinationBtn">
+        🗑 この予定を削除
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- OPTION 2: QUICK CHECK SCREEN -->
+  <section id="quick-check-screen" style="display:none;" class="view-section">
+
+    <h2>⚡ Quick Check</h2>
+
+    <!-- Destination Selection -->
+    <div id="quick-destination-selection">
+
+      <h3>今日はどこへ行きますか？</h3>
+
+      <div id="quick-destination-list" class="destination-list"></div>
+
+      <button type="button" class="add-destination-btn" onclick="showQuickAddDestination()">
+        ＋ 予定を追加
+      </button>
+      <div id="quick-add-destination-form" class="add-destination-form" style="display:none; margin-top:12px;">
+        <input type="text" id="quickDestinationName" maxlength="50" autocomplete="off" placeholder="例：スーパー、ジム、カフェ">
+        <button type="button" onclick="addQuickDestination()">＋ 追加</button>
+        <button type="button" onclick="hideQuickAddDestination()">キャンセル</button>
+      </div>
+
+      <button type="button" class="back-btn" onclick="showMainMenu()">
+        ← 戻る
+      </button>
+
+    </div>
+
+    <!-- Quick Check Items -->
+    <div id="quick-items-screen" style="display:none;">
+
+      <h3 id="quickDestinationTitle"></h3>
+
+      <p class="hint-text">
+        今日の持ち物を確認してください
+      </p>
+
+      <div id="quick-items-list" class="quick-items-list"></div>
+
+      <!-- Add Item -->
+      <button type="button" class="btn-secondary" onclick="showQuickAddItem()">
+        ＋ 持ち物を追加
+      </button>
+
+      <div id="quick-add-item-area" style="display:none; margin-top:15px;">
+
+        <input type="text" id="quickNewItem" maxlength="50" autocomplete="off" placeholder="持ち物を入力">
+
+        <button type="button" class="btn-done" onclick="addQuickItem()">
+          ＋ 追加
+        </button>
+
+      </div>
+
+      <!-- Complete -->
+      <button type="button" class="btn-done" onclick="finishQuickCheck()">
+        ✓ 確認した
+      </button>
+
+      <!-- Back -->
+      <button type="button" class="back-btn" onclick="openQuickDestinationSelection()">
+        ← 戻る
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- COMPLETE -->
+  <section id="complete-screen" class="complete-screen" style="display:none;">
+    <div class="complete-icon" aria-hidden="true">🎉</div>
+    <h2 id="completeTitle">✨ チェック完了！</h2>
+    <p id="completeMsg1"></p>
+    <p id="completeMsg2"></p>
+    <button type="button" onclick="showMainMenu()" class="back-btn" id="completeBackBtn">メニューに戻る</button>
+  </section>
+
+  <!-- HISTORY & ANALYSIS -->
+  <section id="history-page" class="view-section" style="display:none;">
+
+    <h2 id="historyTitle">📊 History &amp; Analysis</h2>
+
+    <div class="history-tabs">
+      <button type="button" class="history-tab active" onclick="showHistorySection('records')">
+        Check History
+      </button>
+
+      <button type="button" class="history-tab" onclick="showHistorySection('analysis')">
+        Forgetfulness Analysis
+      </button>
+    </div>
+
+    <div id="history-records-section">
+      <div class="history-section-header">
+        <h3>Check History</h3>
+        <button type="button" id="clearHistoryBtn" class="clear-history-btn" onclick="clearHistoryData()">
+          🗑 Clear History
+        </button>
+      </div>
+      <div id="checkHistoryList"></div>
+    </div>
+
+    <div id="history-analysis-section" style="display:none;">
+      <h3>Most Forgotten Items</h3>
+      <div id="mostForgottenList"></div>
+
+      <h3>Weekly Analysis</h3>
+      <div id="weeklyAnalysis"></div>
+
+      <h3>Monthly Analysis</h3>
+      <div id="monthlyAnalysis"></div>
+
+      <h3>Destination Analysis</h3>
+      <div id="destinationAnalysis"></div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-button active" onclick="switchTab('home')" id="navHomeButton" aria-label="Home">
+      🏠<span id="navHome">ホーム</span>
+    </button>
+    <button type="button" class="nav-button" onclick="switchTab('history')" id="navHistoryButton" aria-label="History">
+      📊<span id="navHistory">History</span>
+    </button>
+  </nav>
+</body>
+
+</html>
