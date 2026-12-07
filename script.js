@@ -242,9 +242,14 @@ function updateAccountStatus() {
   if (headerOut) headerOut.style.display = user ? "inline-block" : "none";
 }
 
-window.addEventListener("goCheckAuthChanged", event => {
-  if (event.detail?.user) localStorage.setItem("hasLoggedIn", "1");
-  else localStorage.removeItem("hasLoggedIn");
+  window.addEventListener("goCheckAuthChanged", event => {
+  if (event.detail?.user) {
+    localStorage.setItem("hasLoggedIn", "1");
+    currentDestination = null;
+    showView("home");
+  } else {
+    localStorage.removeItem("hasLoggedIn");
+  }
   updateAccountStatus();
   if (event.detail?.user) restoreAppDataFromCloud();
 });
