@@ -1636,7 +1636,7 @@ const togglePasswordBtn = $("togglePasswordBtn");
     if (!authPasswordInput) return;
     const isHidden = authPasswordInput.type === "password";
     authPasswordInput.type = isHidden ? "text" : "password";
-    togglePasswordBtn.textContent = isHidden ? "👁️" : "🙈";
+    togglePasswordBtn.textContent = isHidden ? "🙈" : "👁️";
   });
 
 document.addEventListener("DOMContentLoaded", async () => {
