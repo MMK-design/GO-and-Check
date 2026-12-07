@@ -18,7 +18,8 @@
 </head>
 
 <body>
-  <!-- LOGIN SCREEN -->
+ 
+<!-- LOGIN SCREEN -->
   <div id="login-screen" style="display:none;">
     <div class="login-box">
       <div class="login-logo">🎒</div>
@@ -34,12 +35,21 @@
           autocomplete="email"
           required>
 
-        <input
-          type="password"
-          id="authPassword"
-          placeholder="パスワード (Password)"
-          autocomplete="current-password"
-          required>
+        <div class="password-box">
+          <input
+            type="password"
+            id="authPassword"
+            placeholder="パスワード (Password)"
+            autocomplete="current-password"
+            required>
+          <button
+            type="button"
+            id="togglePasswordBtn"
+            class="toggle-password-btn"
+            aria-label="Show or hide password"
+            title="Show / Hide password"
+          >👁️</button>
+        </div>
 
         <button type="submit" id="authSubmitBtn">ログイン (Login)</button>
 

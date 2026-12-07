@@ -1629,7 +1629,15 @@ window.addEventListener("beforeinstallprompt", event => {
 
 /* ---------- Init ---------- */
 
+const togglePasswordBtn = $("togglePasswordBtn");
+  const authPasswordInput = $("authPassword");
 
+  togglePasswordBtn?.addEventListener("click", () => {
+    if (!authPasswordInput) return;
+    const isHidden = authPasswordInput.type === "password";
+    authPasswordInput.type = isHidden ? "text" : "password";
+    togglePasswordBtn.textContent = isHidden ? "🙈" : "👁️";
+  });
 
 document.addEventListener("DOMContentLoaded", async () => {
   document.documentElement.lang = currentLang;

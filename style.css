@@ -744,3 +744,30 @@ input::placeholder { color: #a49caf; }
   font-size: 13px;
   font-weight: 700;
 }
+.password-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-box .form-input {
+  width: 100%;
+  padding-right: 44px;
+}
+
+.password-box .toggle-password-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 4px 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
