@@ -227,7 +227,31 @@ async function restoreAppDataFromCloud() {
     console.error("Cloud Sync Restore Error:", error);
   }
 }
+function refreshAll() {
+  document.documentElement.lang = currentLang;
 
+  if ($("langSelect")) $("langSelect").value = currentLang;
+  if ($("headerSubtitle")) $("headerSubtitle").textContent = t("appSubtitle");
+  if ($("loginTagline")) $("loginTagline").textContent = t("loginTagline");
+  if ($("streakTitle")) $("streakTitle").textContent = t("streakTitle");
+  if ($("menuTitle")) $("menuTitle").textContent = t("menuTitle");
+  if ($("txtInsightTitle")) $("txtInsightTitle").textContent = t("insightTitle");
+  if ($("txtSafetyTitle")) $("txtSafetyTitle").textContent = t("safetyTitle");
+  if ($("txtKeyCheck")) $("txtKeyCheck").textContent = t("keyCheck");
+  if ($("txtPlugCheck")) $("txtPlugCheck").textContent = t("plugCheck");
+  if ($("navHome")) $("navHome").textContent = t("navHome");
+  if ($("installBtn")) $("installBtn").textContent = t("installApp");
+
+  updateAccountStatus();
+  renderDestinations();
+
+  if (typeof renderStreak === "function") renderStreak();
+  if (typeof updateForgetfulnessInsight === "function") updateForgetfulnessInsight();
+  if (typeof loadWeather === "function" && currentWeather === null) loadWeather();
+  if ($("history-page") && $("history-page").style.display !== "none") {
+    renderHistoryPage();
+  }
+}
 function updateAccountStatus() {
   const user = window.goCheckCloud?.getUser();
   const status = $("accountStatus");
@@ -245,13 +269,20 @@ function updateAccountStatus() {
   window.addEventListener("goCheckAuthChanged", event => {
   if (event.detail?.user) {
     localStorage.setItem("hasLoggedIn", "1");
+
     currentDestination = null;
+    quickDestination = null;
+
     showView("home");
   } else {
     localStorage.removeItem("hasLoggedIn");
   }
+
   updateAccountStatus();
-  if (event.detail?.user) restoreAppDataFromCloud();
+
+  if (event.detail?.user) {
+    restoreAppDataFromCloud();
+  }
 });
 
 /* ---------- Items & destinations ---------- */
@@ -1313,14 +1344,6 @@ function changeLanguage(lang) {
   refreshAll();
   if (currentDestination) openChecklist(currentDestination);
   if (quickDestination && $("quick-items-screen")?.style.display === "block") renderQuickItems();
-}
-
-function refreshAll() {
-  updateLanguageUI();
-  renderDestinations();
-  loadNotificationSettings();
-  updateForgetfulnessInsight();
-  showWeather(currentWeather || (weatherFailed ? "error" : "loading"));
 }
 
 /* ---------- Weather ---------- */

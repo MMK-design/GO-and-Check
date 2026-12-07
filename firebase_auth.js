@@ -77,10 +77,18 @@ function setMessage(id, text) {
 function isStandalone() {
   return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 }
-
 function showLoginScreen(show) {
   const el = $("login-screen");
-  if (el) el.style.display = show ? "flex" : "none";
+  if (!el) return;
+
+  if (!authReady) {
+    el.classList.remove("is-open");
+    el.style.display = "none";
+    return;
+  }
+
+  el.classList.toggle("is-open", Boolean(show));
+  el.style.display = "";
 }
 
 function refreshLoginUI() {
