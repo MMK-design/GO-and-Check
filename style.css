@@ -771,3 +771,257 @@ input::placeholder { color: #a49caf; }
   font-size: 18px;
   line-height: 1;
 }
+/* ---------- Clean Settings Layout ---------- */
+.settings-clean {
+  padding: 16px;
+}
+
+.settings-group {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 4px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.settings-col {
+  padding: 12px 0;
+}
+
+.settings-divider {
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.settings-sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.settings-pill-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.settings-actions-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compact-add {
+  margin-top: 8px;
+}
+
+.compact-link {
+  margin-top: 6px;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.settings-about {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.essentials-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.essential-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 0.88rem;
+}
+
+.essential-remove-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0 2px;
+}
+
+/* ---------- Dark Mode ---------- */
+body.dark-mode {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+body.dark-mode .app-header {
+  background: #172554;
+  color: #f8fafc;
+}
+
+body.dark-mode .weather-section,
+body.dark-mode .insight-card,
+body.dark-mode .safety-card,
+body.dark-mode .daily-section,
+body.dark-mode .settings-group,
+body.dark-mode .check-item,
+body.dark-mode .quick-item,
+body.dark-mode .destination-button,
+body.dark-mode .modal-sheet,
+body.dark-mode .login-box {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .settings-divider {
+  background: #334155;
+}
+
+body.dark-mode .settings-pill-btn,
+body.dark-mode .essential-chip {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode #bottom-nav {
+  background: #1e293b;
+  border-top-color: #334155;
+}
+
+body.dark-mode .nav-button {
+  color: #cbd5e1;
+}
+
+body.dark-mode .nav-button.active {
+  color: #93c5fd;
+}
+/* ---------- Settings Layout & Compact Add Fix ---------- */
+#settings-page.settings-clean {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 18px 18px 24px;
+}
+
+.settings-clean .compact-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.settings-clean .compact-add input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+
+.settings-clean .compact-add button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  flex-shrink: 0;
+  margin-top: 0;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+/* ---------- Dark Mode Override (High Specificity) ---------- */
+body.dark-mode {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+body.dark-mode .app-header {
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  color: #f8fafc;
+}
+
+body.dark-mode .weather-section,
+body.dark-mode .insight-card,
+body.dark-mode .safety-card,
+body.dark-mode .daily-section,
+body.dark-mode .settings-group,
+body.dark-mode .add-destination-form,
+body.dark-mode .check-item,
+body.dark-mode .quick-item,
+body.dark-mode .destination-button,
+body.dark-mode .modal-sheet,
+body.dark-mode .login-box {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .weather-section p,
+body.dark-mode .insight-card p,
+body.dark-mode #streakText,
+body.dark-mode .settings-sub,
+body.dark-mode .complete-screen p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .settings-divider {
+  background: #334155;
+}
+
+body.dark-mode .settings-pill-btn,
+body.dark-mode .essential-chip,
+body.dark-mode .btn-secondary {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="password"],
+body.dark-mode input[type="tel"],
+body.dark-mode input[type="time"],
+body.dark-mode select {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode #bottom-nav {
+  background: #1e293b;
+  border-top-color: #334155;
+}
+
+body.dark-mode .nav-button {
+  color: #cbd5e1;
+}
+
+body.dark-mode .nav-button.active,
+body.dark-mode .nav-button:hover {
+  background: #334155;
+  color: #93c5fd;
+}

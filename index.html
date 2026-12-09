@@ -18,8 +18,8 @@
 </head>
 
 <body>
- 
-<!-- LOGIN SCREEN -->
+
+  <!-- LOGIN SCREEN -->
   <div id="login-screen" style="display:none;">
     <div class="login-box">
       <div class="login-logo">🎒</div>
@@ -82,7 +82,7 @@
     </div>
     <h1>Go &amp; Check</h1>
     <p id="headerSubtitle">外出前の忘れ物・安全チェック</p>
-    <button type="button" id="installBtn" class="install-btn">インストール</button>
+    <button type="button" id="installBtn" class="install-btn" style="display:none;">インストール</button>
   </header>
 
   <!-- HOME -->
@@ -97,7 +97,7 @@
     <section class="insight-card">
       <div class="insight-header">
         <span aria-hidden="true">🧠</span>
-        <h3 id="txtInsightTitle">忘れ物傾向の分析 &amp; 履歴</h3>
+        <h3 id="txtInsightTitle">お出かけアドバイス</h3>
       </div>
       <p id="txtInsightDesc"></p>
     </section>
@@ -122,70 +122,52 @@
     </section>
 
     <main id="main-menu">
-      <h2 id="menuTitle">今日はどこへ行きますか？</h2>
+      <h2 id="menuTitle">出発前に持ち物をチェックしよう</h2>
 
       <!-- CHECK MODE SELECTION -->
       <div id="check-mode-menu" class="check-mode-menu">
         <!-- Option 1 -->
         <button type="button" class="check-mode-card check-mode-card-1" onclick="openChecklistMode()">
-
           <span class="check-mode-icon check-mode-bulb-tips" aria-hidden="true">
             <svg viewBox="0 0 32 32" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- အလင်းတန်းလေးများ -->
               <line x1="16" y1="2.5" x2="16" y2="5" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round" />
               <line x1="6.5" y1="6.5" x2="8.3" y2="8.3" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round" />
               <line x1="25.5" y1="6.5" x2="23.7" y2="8.3" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round" />
               <line x1="3.5" y1="15.5" x2="6" y2="15.5" stroke="#ffe57f" stroke-width="2.2" stroke-linecap="round" />
               <line x1="28.5" y1="15.5" x2="26" y2="15.5" stroke="#ffe57f" stroke-width="2.2" stroke-linecap="round" />
-
-              <!-- မီးသီးကိုယ်ထည် -->
               <path
                 d="M16 7.5a7.2 7.2 0 0 0-4.6 12.7c1 .85 1.65 1.95 1.9 3.1h5.4c.25-1.15.9-2.25 1.9-3.1A7.2 7.2 0 0 0 16 7.5z"
                 fill="#ffd54f" stroke="#fff8dc" stroke-width="1.6" stroke-linejoin="round" />
-
-              <!-- အလယ်က အလင်းစက် -->
               <circle cx="13.8" cy="13.2" r="1.5" fill="#fffde7" opacity="0.9" />
-
-              <!-- မီးသီးအောက်ခြေ -->
               <line x1="13.3" y1="26" x2="18.7" y2="26" stroke="#fff8dc" stroke-width="2.2" stroke-linecap="round" />
-              <line x1="14.2" y1="28.8" x2="17.8" y2="28.8" stroke="#fff8dc" stroke-width="2.2"
-                stroke-linecap="round" />
+              <line x1="14.2" y1="28.8" x2="17.8" y2="28.8" stroke="#fff8dc" stroke-width="2.2" stroke-linecap="round" />
             </svg>
           </span>
-
           <span class="check-mode-content">
             <strong>Option 1: Check</strong>
             <small>持ち物を一つずつチェック</small>
           </span>
-
           <span class="check-mode-arrow">›</span>
         </button>
 
         <!-- Option 2 -->
         <button type="button" class="check-mode-card check-mode-card-2" onclick="openQuickCheck()">
-
           <span class="check-mode-icon">⚡</span>
-
           <span class="check-mode-content">
             <strong>Option 2: Quick Check</strong>
             <small>持ち物をまとめて確認</small>
           </span>
-
           <span class="check-mode-arrow">›</span>
         </button>
-
       </div>
     </main>
   </div>
 
   <!-- CHECKLIST (Option 1) -->
   <section id="checklist-screen" style="display:none;" class="view-section">
-
     <!-- Destination Selection -->
     <div id="checklist-destination-selection">
-
       <h2 id="checklistDestinationTitle">今日はどこへ行きますか？</h2>
-
       <div id="destination-list" class="destination-list"></div>
 
       <button type="button" id="addDestinationBtn" class="add-destination-btn" onclick="showAddDestination()">
@@ -193,43 +175,34 @@
       </button>
 
       <div id="add-destination-form" class="add-destination-form" style="display:none;">
-
         <h3 id="addDestinationTitle">新しい予定を追加</h3>
-
         <input type="text" id="destinationName" maxlength="50" autocomplete="off">
-
         <button type="button" id="addDestinationSubmit" onclick="addDestination()">
           ＋ 追加
         </button>
-
         <button type="button" id="cancelDestinationBtn" onclick="hideAddDestination()">
           キャンセル
         </button>
-
       </div>
 
       <button type="button" onclick="showMainMenu()" class="back-btn" id="destinationBackBtn">
         ← 戻る
       </button>
-
     </div>
 
     <!-- Actual Checklist -->
     <div id="actual-checklist-screen" style="display:none;">
-
       <h2 id="checklistTitle"></h2>
 
       <div class="progress-block">
         <div class="progress-background">
           <div id="progressBar" class="progress-bar"></div>
         </div>
-
         <p id="progressText"></p>
       </div>
 
       <div class="add-item-area">
         <input type="text" id="new-item" maxlength="100" autocomplete="off">
-
         <button type="button" id="addItemBtn" onclick="addItem()">
           ＋ 追加
         </button>
@@ -248,26 +221,22 @@
       <button type="button" class="link-btn danger-link" id="deleteDestinationBtn">
         🗑 この予定を削除
       </button>
-
     </div>
-
   </section>
 
   <!-- OPTION 2: QUICK CHECK SCREEN -->
   <section id="quick-check-screen" style="display:none;" class="view-section">
-
     <h2>⚡ Quick Check</h2>
 
     <!-- Destination Selection -->
     <div id="quick-destination-selection">
-
       <h3>今日はどこへ行きますか？</h3>
-
       <div id="quick-destination-list" class="destination-list"></div>
 
       <button type="button" class="add-destination-btn" onclick="showQuickAddDestination()">
         ＋ 予定を追加
       </button>
+
       <div id="quick-add-destination-form" class="add-destination-form" style="display:none; margin-top:12px;">
         <input type="text" id="quickDestinationName" maxlength="50" autocomplete="off" placeholder="例：スーパー、ジム、カフェ">
         <button type="button" onclick="addQuickDestination()">＋ 追加</button>
@@ -277,18 +246,12 @@
       <button type="button" class="back-btn" onclick="showMainMenu()">
         ← 戻る
       </button>
-
     </div>
 
     <!-- Quick Check Items -->
     <div id="quick-items-screen" style="display:none;">
-
       <h3 id="quickDestinationTitle"></h3>
-
-      <p class="hint-text">
-        今日の持ち物を確認してください
-      </p>
-
+      <p class="hint-text">今日の持ち物を確認してください</p>
       <div id="quick-items-list" class="quick-items-list"></div>
 
       <!-- Add Item -->
@@ -297,13 +260,10 @@
       </button>
 
       <div id="quick-add-item-area" style="display:none; margin-top:15px;">
-
         <input type="text" id="quickNewItem" maxlength="50" autocomplete="off" placeholder="持ち物を入力">
-
         <button type="button" class="btn-done" onclick="addQuickItem()">
           ＋ 追加
         </button>
-
       </div>
 
       <!-- Complete -->
@@ -315,9 +275,85 @@
       <button type="button" class="back-btn" onclick="openQuickDestinationSelection()">
         ← 戻る
       </button>
+    </div>
+  </section>
+<!-- SETTINGS -->
+  <section id="settings-page" class="view-section settings-clean" style="display:none;">
+    <h2 id="txtSettingsTitle">⚙️ 設定</h2>
 
+    <!-- Group 1: Display -->
+    <div class="settings-group">
+      <div class="settings-row">
+        <div>
+          <strong id="txtThemeTitle">🎨 テーマ表示</strong>
+          <p class="settings-sub" id="themeStatus"></p>
+        </div>
+        <button type="button" id="toggleThemeBtn" class="settings-pill-btn" onclick="toggleThemeMode()">
+          🌙 ダークモード切替
+        </button>
+      </div>
     </div>
 
+    <!-- Group 2: Checklist Defaults -->
+    <div class="settings-group">
+      <div class="settings-col">
+        <strong id="txtEssentialsTitle">🎒 新しい予定の基本持ち物</strong>
+        <div class="add-item-area compact-add">
+          <input type="text" id="newEssentialInput" maxlength="50" autocomplete="off" placeholder="例：ハンカチ">
+          <button type="button" id="addEssentialBtn" onclick="addEssentialItem()">＋ 追加</button>
+        </div>
+        <div id="essentialsList" class="essentials-list"></div>
+        <button type="button" id="resetEssentialsBtn" class="link-btn compact-link" onclick="resetEssentialsToDefault()">
+          初期状態に戻す
+        </button>
+      </div>
+
+      <div class="settings-divider"></div>
+
+      <div class="settings-row">
+        <div>
+          <strong id="txtRestoreTitle">♻️ 削除した予定の復元</strong>
+          <p class="settings-sub" id="restoreStatus"></p>
+        </div>
+        <button type="button" id="restoreDestinationsBtn" class="settings-pill-btn" onclick="restoreDeletedDestinations()">
+          復元
+        </button>
+      </div>
+    </div>
+
+    <!-- Group 3: Account & Sync -->
+    <div class="settings-group">
+      <div class="settings-row">
+        <div>
+          <strong id="accountTitle">👤 アカウント</strong>
+          <p class="settings-sub" id="accountStatus"></p>
+          <p class="settings-sub" id="syncStatus"></p>
+        </div>
+        <div class="settings-actions-inline">
+          <button type="button" id="manualSyncBtn" class="settings-pill-btn" onclick="syncNowFromSettings()">
+            ☁️ 同期
+          </button>
+          <button type="button" id="signOutBtn" class="link-btn danger-link" style="display:none;">
+            ログアウト
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 4: About -->
+    <div class="settings-group settings-about">
+      <strong id="aboutTitle">ℹ️ Go &amp; Check について</strong>
+      <p class="settings-sub" id="aboutDescription">外出前の忘れ物チェックアプリです。</p>
+    </div>
+  </section>
+  
+   
+
+    <!-- 5. About -->
+    <div class="settings-card">
+      <h3 id="aboutTitle">ℹ️ Go &amp; Check について</h3>
+      <p id="aboutDescription">外出前の忘れ物チェックアプリです。</p>
+    </div>
   </section>
 
   <!-- COMPLETE -->
@@ -329,53 +365,13 @@
     <button type="button" onclick="showMainMenu()" class="back-btn" id="completeBackBtn">メニューに戻る</button>
   </section>
 
-  <!-- HISTORY & ANALYSIS -->
-  <section id="history-page" class="view-section" style="display:none;">
-
-    <h2 id="historyTitle">📊 History &amp; Analysis</h2>
-
-    <div class="history-tabs">
-      <button type="button" class="history-tab active" onclick="showHistorySection('records')">
-        Check History
-      </button>
-
-      <button type="button" class="history-tab" onclick="showHistorySection('analysis')">
-        Forgetfulness Analysis
-      </button>
-    </div>
-
-    <div id="history-records-section">
-      <div class="history-section-header">
-        <h3>Check History</h3>
-        <button type="button" id="clearHistoryBtn" class="clear-history-btn" onclick="clearHistoryData()">
-          🗑 Clear History
-        </button>
-      </div>
-      <div id="checkHistoryList"></div>
-    </div>
-
-    <div id="history-analysis-section" style="display:none;">
-      <h3>Most Forgotten Items</h3>
-      <div id="mostForgottenList"></div>
-
-      <h3>Weekly Analysis</h3>
-      <div id="weeklyAnalysis"></div>
-
-      <h3>Monthly Analysis</h3>
-      <div id="monthlyAnalysis"></div>
-
-      <h3>Destination Analysis</h3>
-      <div id="destinationAnalysis"></div>
-    </div>
-  </section>
-
   <!-- BOTTOM NAV -->
   <nav id="bottom-nav" aria-label="Main navigation">
     <button type="button" class="nav-button active" onclick="switchTab('home')" id="navHomeButton" aria-label="Home">
       🏠<span id="navHome">ホーム</span>
     </button>
-    <button type="button" class="nav-button" onclick="switchTab('history')" id="navHistoryButton" aria-label="History">
-      📊<span id="navHistory">History</span>
+    <button type="button" class="nav-button" onclick="switchTab('settings')" id="navSettingsButton" aria-label="Settings">
+      ⚙️<span id="navSettings">設定</span>
     </button>
   </nav>
 </body>
